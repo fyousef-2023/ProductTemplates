@@ -1,0 +1,427 @@
+<title>رفع المنتجات | القوالب والأمثلة</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --teal:#00A4A6; --teal-d:#00787a; --teal-l:#DEF4F4;
+  --purple:#653165; --purple-d:#4e2550; --purple-l:#F0E6F0;
+  --amber:#B9740F; --amber-l:#FBF0DD;
+  --red:#A32D2D; --red-l:#FCEBEB;
+  --green:#3B6D11; --green-l:#EAF3DE;
+  --bg:#F5F9F9; --surface:#fff; --border:#E2E8E8; --ink:#1f2937; --muted:#5B6E72;
+}
+body { font-family:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif; background:var(--bg); color:var(--ink); direction:rtl; min-height:100vh; }
+h1,h2,.sec-title,.card-title,.tpl-title { font-family:'Cairo','IBM Plex Sans Arabic',sans-serif; }
+
+.header { background: linear-gradient(135deg, var(--purple), var(--purple-d)); color:#fff; padding:24px 28px 20px; border-bottom:4px solid var(--teal); }
+.header h1 { font-size:22px; font-weight:800; margin-bottom:5px; }
+.header p { font-size:12.5px; opacity:.85; }
+
+.chip-nav { position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--border); padding:10px 20px; display:flex; gap:8px; flex-wrap:wrap; overflow-x:auto; }
+.chip-nav a { font-size:12px; font-weight:700; color:var(--teal-d); background:var(--teal-l); border:1px solid transparent; padding:6px 12px; border-radius:999px; text-decoration:none; white-space:nowrap; }
+.chip-nav a:hover { border-color:var(--teal); }
+
+.content { max-width: 920px; margin:0 auto; padding:26px 20px 60px; }
+
+.intro { background:var(--teal-l); border-right:4px solid var(--teal); color:#00575a; border-radius:10px; padding:14px 18px; font-size:13.5px; line-height:1.8; margin-bottom:28px; }
+
+.sec-title { font-size:16px; font-weight:800; color:var(--purple); border-bottom:2px solid var(--teal-l); padding-bottom:9px; margin:0 0 16px; display:flex; align-items:center; gap:8px; scroll-margin-top:60px; }
+section { margin-bottom:34px; }
+.sec-note { font-size:12.5px; color:var(--muted); margin:-8px 0 14px; line-height:1.8; }
+
+.info-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
+.info-card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:16px 18px; display:flex; flex-direction:column; gap:6px; }
+.info-label { font-size:12.5px; font-weight:700; color:var(--muted); }
+.info-value { font-size:14.5px; font-weight:800; color:var(--purple); line-height:1.5; }
+.info-sub { font-size:12px; color:var(--muted); line-height:1.7; }
+
+.price-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; }
+.price-card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:16px; text-align:center; display:flex; flex-direction:column; gap:6px; }
+.price-name { font-size:13px; font-weight:700; color:var(--muted); }
+.price-value { font-size:22px; font-weight:800; color:var(--teal-d); font-family:'Cairo',sans-serif; }
+.price-sub { font-size:12px; color:var(--muted); }
+
+/* مقارنة قبل/بعد (فروع) */
+.compare-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+@media (max-width:640px){ .compare-grid{ grid-template-columns:1fr; } }
+.compare-card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:16px 18px; min-width:0; }
+.compare-card.on { border-color:var(--teal); }
+.compare-head { display:flex; align-items:center; gap:8px; font-size:13.5px; font-weight:800; margin-bottom:8px; }
+.compare-head .tick { color:var(--teal-d); }
+.compare-head .cross { color:var(--red); }
+.compare-card p { font-size:12.5px; color:var(--muted); line-height:1.8; margin-bottom:8px; }
+
+/* مربعات تفكيك الباركود */
+.barcode-row { display:flex; gap:8px; flex-wrap:wrap; margin:14px 0; direction:ltr; justify-content:center; }
+.bc-box { border-radius:10px; padding:10px 14px; text-align:center; font-family:'Cairo',monospace; font-weight:800; font-size:17px; min-width:70px; }
+.bc-box.a { background:var(--amber-l); color:var(--amber); border:1.5px dashed var(--amber); }
+.bc-box.b { background:var(--teal-l); color:var(--teal-d); border:1.5px solid var(--teal); }
+.bc-legend { display:flex; gap:16px; flex-wrap:wrap; justify-content:center; font-size:11.5px; color:var(--muted); margin-top:4px; }
+.bc-legend span { display:flex; align-items:center; gap:5px; }
+.bc-dot { width:10px; height:10px; border-radius:3px; display:inline-block; }
+
+/* قوالب — بطاقة قالب + جدول شبيه بالإكسل */
+.tpl-card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px; margin-bottom:18px; }
+.tpl-head { display:flex; align-items:center; gap:10px; margin-bottom:4px; }
+.tpl-icon { font-size:20px; }
+.tpl-title { font-size:15px; font-weight:800; color:var(--ink); }
+.tpl-desc { font-size:12.5px; color:var(--muted); line-height:1.7; margin:4px 0 14px; }
+.mini-sheet { overflow-x:auto; border:1px solid var(--border); border-radius:10px; }
+.sheet-table { border-collapse:collapse; width:100%; font-size:12px; }
+.sheet-table.wide { min-width:560px; }
+.sheet-table th, .sheet-table td { border:1px solid var(--border); padding:7px 10px; text-align:center; white-space:nowrap; }
+.sheet-table thead th { background:var(--purple-l); color:var(--purple-d); font-weight:700; font-size:11.5px; }
+.sheet-table tbody.example td { background:var(--teal-l); color:#00575a; font-weight:700; }
+.sheet-note { font-size:11px; color:var(--muted); margin-top:8px; }
+
+/* شبكة/قوالب أخرى مصغّرة */
+.chip-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; }
+.chip-card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:12px 14px; font-size:12.5px; font-weight:700; color:var(--ink); display:flex; align-items:center; gap:8px; }
+
+.steps { list-style:none; display:flex; flex-direction:column; gap:10px; }
+.steps li { display:flex; gap:12px; align-items:flex-start; background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:12px 14px; }
+.steps .num { flex-shrink:0; width:24px; height:24px; border-radius:50%; background:var(--teal); color:#fff; font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+.steps .step-body b { display:block; font-size:13.5px; color:var(--ink); margin-bottom:2px; }
+.steps .step-body span { font-size:12.5px; color:var(--muted); line-height:1.7; }
+
+.status-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
+.status-card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:16px; display:flex; flex-direction:column; gap:8px; }
+
+.tip-box { background:var(--amber-l); border-right:4px solid var(--amber); border-radius:10px; padding:14px 18px; font-size:13px; color:#6b4700; line-height:1.8; margin-top:14px; }
+.danger-box { background:var(--red-l); border-right:4px solid var(--red); border-radius:10px; padding:14px 18px; font-size:13px; color:#7a1f1f; line-height:1.8; margin-top:14px; }
+.ok-box { background:var(--green-l); border-right:4px solid var(--green); border-radius:10px; padding:14px 18px; font-size:13px; color:#2c5209; line-height:1.8; margin-top:14px; }
+
+.two-col { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; }
+.col-box { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:16px 18px; }
+.col-head { font-size:13.5px; font-weight:800; margin-bottom:10px; display:flex; align-items:center; gap:7px; }
+.col-head.good { color:var(--teal-d); }
+.col-head.bad { color:var(--red); }
+.col-box ul { list-style:none; display:flex; flex-direction:column; gap:8px; }
+.col-box li { font-size:12.5px; color:var(--ink); line-height:1.7; padding-right:14px; position:relative; }
+.col-box.good li::before { content:"✓"; position:absolute; right:0; color:var(--teal-d); font-weight:800; }
+.col-box.bad li::before { content:"✕"; position:absolute; right:0; color:var(--red); font-weight:800; }
+
+.limit-table { width:100%; border-collapse:collapse; font-size:13px; }
+.limit-table th, .limit-table td { border:1px solid var(--border); padding:10px 12px; text-align:center; }
+.limit-table thead th { background:var(--purple-l); color:var(--purple-d); font-weight:700; }
+.limit-table tbody td:first-child { font-weight:700; color:var(--ink); text-align:start; padding-right:16px; }
+
+.alert-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin-top:14px; }
+.alert-card { background:var(--surface); border:1px solid var(--border); border-right:4px solid var(--amber); border-radius:10px; padding:14px 16px; }
+.alert-card b { display:block; font-size:13px; color:var(--ink); margin-bottom:5px; }
+.alert-card span { font-size:12px; color:var(--muted); line-height:1.7; }
+
+.excel-card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px; margin-bottom:16px; }
+.excel-title { font-size:14px; font-weight:800; color:var(--ink); margin-bottom:6px; display:flex; align-items:center; gap:8px; }
+.excel-desc { font-size:12.5px; color:var(--muted); line-height:1.8; margin-bottom:10px; }
+.formula-box { background:#1f2937; color:#7CE9EA; font-family:'Courier New',monospace; font-size:13px; direction:ltr; text-align:center; padding:10px 14px; border-radius:8px; margin:8px 0; overflow-x:auto; }
+.formula-result { font-size:12px; color:var(--teal-d); font-weight:700; text-align:center; }
+.excel-list { list-style:none; display:flex; flex-direction:column; gap:6px; margin-top:6px; }
+.excel-list li { font-size:12px; color:var(--ink); line-height:1.7; padding-right:14px; position:relative; }
+.excel-list li::before { content:"•"; position:absolute; right:0; color:var(--purple); }
+
+.footer { text-align:center; padding:22px; font-size:11px; color:#9ca3af; border-top:1px solid var(--border); margin-top:10px; }
+.footer strong { color:var(--purple); }
+
+@media (max-width:560px){
+  .header{padding:20px 18px 16px;}
+}
+</style>
+
+<div class="header">
+  <h1>📦 رفع المنتجات — القوالب والأمثلة العملية</h1>
+  <p>دليل موظف نجاح العملاء لفهم احتياج العميل واختيار القالب المناسب ورفع المنتجات بشكل صحيح | رِواء</p>
+</div>
+
+<div class="chip-nav">
+  <a href="#need">فهم احتياج العميل</a>
+  <a href="#tax">إعدادات الضريبة</a>
+  <a href="#weighted">المنتجات الموزونة</a>
+  <a href="#checklist">تجهيز الملف</a>
+  <a href="#branches">الفروع</a>
+  <a href="#templates">القوالب والأمثلة</a>
+  <a href="#quick">الاستيراد السريع</a>
+  <a href="#update">تحديث المنتجات</a>
+  <a href="#delete">حذف المنتجات</a>
+  <a href="#alerts">تنبيهات شائعة</a>
+  <a href="#excel">خفايا إكسل</a>
+</div>
+
+<div class="content">
+
+  <div class="intro">
+    قبل اختيار أي قالب أو مساعدة العميل برفع منتجاته، لازم نفهم "مين هو العميل؟" و"إيش يحتاج فعليًا؟" — هاد الدليل يلخّص الأسئلة الأساسية، أنواع القوالب المتاحة بأمثلة عملية، وأهم التنبيهات اللي لازم ننتبه لها قبل أي رفع أو تحديث أو حذف.
+  </div>
+
+  <section id="need">
+    <p class="sec-title">🧭 فهم احتياج العميل أولًا</p>
+    <p class="sec-note">نفتح حساب العميل في الـCRM ونسأل: ما نوع نشاطه التجاري؟ (مطعم، صيدلية، ملابس...) وهل بدأ فعليًا باستخدام النظام أم لسا في مرحلة Onboarding؟</p>
+    <div class="info-grid" style="margin-bottom:16px">
+      <div class="info-card"><div class="info-label">حالة الحساب</div><div class="info-value">Dormant</div><div class="info-sub">ما بدأ يستخدم النظام فعليًا بعد</div></div>
+      <div class="info-card"><div class="info-label">حالة الحساب</div><div class="info-value">More Than 14 Days</div><div class="info-sub">تجاوز فترة الإعداد الأولية</div></div>
+      <div class="info-card"><div class="info-label">حالة الحساب</div><div class="info-value">Done</div><div class="info-sub">أنهى مرحلة New Onboarding</div></div>
+    </div>
+    <div class="tip-box">
+      📋 <b>أسئلة أساسية قبل اختيار القالب:</b>
+      <ul class="excel-list" style="margin-top:8px">
+        <li>هل عنده فواتير شراء سابقة؟ أو راح يبدأ بإدخال المنتجات من الصفر؟</li>
+        <li>هل يستخدم النظام في أكثر من فرع؟ (لإضافة البيانات بشكل صحيح لكل فرع)</li>
+        <li>هل يملك ربطًا مع متاجر إلكترونية؟ (مثل سلة — زد)</li>
+        <li>هل هو خاضع للضريبة؟ وهل أسعار البيع عنده شاملة الضريبة أو غير شاملة؟</li>
+        <li>هل لديه منتجات تبغية؟</li>
+        <li>هل لديه أسعار مختلفة حسب تطبيقات التوصيل؟</li>
+      </ul>
+    </div>
+    <p class="sec-note" style="margin-top:12px">كل إجابة من هالأسئلة تساعدنا نختار له القالب المناسب، ونبني له تجربة مريحة واحترافية.</p>
+  </section>
+
+  <section id="tax">
+    <p class="sec-title">🧮 إعدادات الضريبة</p>
+    <p class="sec-note">يتم ضبط واختيار إعدادات الضريبة <b>قبل</b> البدء برفع المنتجات — لا يمكن تغيير حالة ضريبة البيع بعد تفعيل رسوم التبغ.</p>
+    <div class="price-grid">
+      <div class="price-card">
+        <div class="price-name">سعر مُدخَل: 100 — شامل الضريبة</div>
+        <div class="price-value">100</div>
+        <div class="price-sub">سيظهر في شاشة البيع 100 ر.س</div>
+      </div>
+      <div class="price-card">
+        <div class="price-name">سعر مُدخَل: 100 — غير شامل الضريبة</div>
+        <div class="price-value">115</div>
+        <div class="price-sub">سيظهر في شاشة البيع 115 ر.س (100 + 15% ضريبة)</div>
+      </div>
+    </div>
+    <div class="danger-box">⚠️ بعد تفعيل <b>رسوم التبغ</b> على منتج، لا يمكن تغيير حالة ضريبة البيع له بعد ذلك — تأكد من الإعداد الصحيح قبل الحفظ.</div>
+  </section>
+
+  <section id="weighted">
+    <p class="sec-title">⚖️ المنتجات الموزونة</p>
+    <p class="sec-note">خصوصًا لعملاء نشاط الخضار والفواكه: كثير منهم يستخدم ميزانًا إلكترونيًا يطبع باركود مركّب يجمع بين مقدمة ثابتة، كود المنتج، والوزن/السعر. الرمز التعريفي المُدخَل في النظام يجب أن يطابق <b>تمامًا</b> الجزء الصحيح من هذا الباركود.</p>
+    <div class="barcode-row">
+      <div class="bc-box a">99</div>
+      <div class="bc-box b">00001</div>
+      <div class="bc-box a">010002</div>
+    </div>
+    <div class="bc-legend">
+      <span><i class="bc-dot" style="background:var(--amber)"></i> مقدمة الميزان (رقمان ثابتان، مثل 22 أو 99) — لا تُدخل بالنظام</span>
+      <span><i class="bc-dot" style="background:var(--teal)"></i> الخمس أرقام التالية = الرمز التعريفي الفعلي للمنتج — هذا ما يُدخل بالنظام</span>
+      <span><i class="bc-dot" style="background:var(--amber)"></i> باقي الأرقام = الوزن أو السعر المشفّر من الميزان — لا تُدخل بالنظام</span>
+    </div>
+    <div class="tip-box">📌 عدم التطابق بين الرمز التعريفي في النظام والباركود المطبوع من الميزان يؤدي لعدم تعرّف النظام على المنتج عند مسح الباركود في نقطة البيع.</div>
+  </section>
+
+  <section id="checklist">
+    <p class="sec-title">✅ عند استلام ملف المنتجات من العميل — تأكد من</p>
+    <div class="info-grid">
+      <div class="info-card"><div class="info-label">اسم المنتج</div><div class="info-value">مطلوب أساسي</div><div class="info-sub">لا يمكن رفع منتج بدون اسم.</div></div>
+      <div class="info-card"><div class="info-label">الرمز التعريفي</div><div class="info-value">فريد وغير مكرر</div><div class="info-sub">لو العميل ما يملك باركودات، نقدر نولّد أرقامًا عشوائية — لكن لازم نسأله أولًا، لأنه أحيانًا يكون طبع باركودات على منتجاته فعليًا ويريد نفس الأرقام.</div></div>
+      <div class="info-card"><div class="info-label">التكلفة</div><div class="info-value">غير شاملة الضريبة</div><div class="info-sub">إذا كانت شاملة وطلب العميل فصل الضريبة: اقسمها على 1.15 لحساب القيمة قبل ضريبة 15%. <span style="direction:ltr;display:inline-block">مثال: 115 ÷ 1.15 = 100</span></div></div>
+      <div class="info-card"><div class="info-label">الكميات وموقعها</div><div class="info-value">حسب كل فرع</div><div class="info-sub">راجع الكمية لكل منتج وتأكد لأي فرع مضافة. إن لم يرغب العميل بتفعيل إدارة المخزون، لا تُدخل الكميات أو التكلفة — وقد يكتفي برفع البيانات الأساسية فقط، ويُدخل الكميات والتكلفة لاحقًا من فواتير الشراء.</div></div>
+      <div class="info-card"><div class="info-label">نوع الضريبة</div><div class="info-value">مضافة / تبغية</div><div class="info-sub">تُحدَّد لكل منتج على حدة.</div></div>
+    </div>
+  </section>
+
+  <section id="branches">
+    <p class="sec-title">🏬 الفروع</p>
+    <p class="sec-note">عند اختيار نوع المنتج، تظهر خطوة لتحديد المواقع (الفروع) اللي يتوفر فيها.</p>
+    <div class="compare-grid">
+      <div class="compare-card on">
+        <div class="compare-head"><span class="tick">✓</span> نفس السعر في كل الفروع</div>
+        <p>فعّل خيار "جميع المواقع لديها نفس: سعر التجزئة – سعر الجملة – التكلفة – آخر سعر شراء – رمز الضريبة".</p>
+        <div class="mini-sheet"><table class="sheet-table"><thead><tr><th>سعر التجزئة</th><th>سعر الجملة</th><th>التكلفة</th><th>رمز الضريبة</th></tr></thead><tbody class="example"><tr><td>35</td><td>28</td><td>20</td><td>ضريبة مضافة</td></tr></tbody></table></div>
+        <p class="sheet-note">القالب سينزل بعمود واحد فقط لكل قيمة.</p>
+      </div>
+      <div class="compare-card">
+        <div class="compare-head"><span class="cross">✕</span> أسعار مختلفة بين الفروع</div>
+        <p>أزل التحديد عن الخيار، واختر الفروع يدويًا من القائمة اللي تظهر تحت.</p>
+        <div class="mini-sheet"><table class="sheet-table"><thead><tr><th>سعر — فرع الرياض</th><th>سعر — فرع جدة</th></tr></thead><tbody class="example"><tr><td>35</td><td>38</td></tr></tbody></table></div>
+        <p class="sheet-note">القالب سينزل بأعمدة منفصلة لكل فرع.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="templates">
+    <p class="sec-title">🗂️ أنواع القوالب وكيف نختار الأنسب</p>
+    <p class="sec-note">اختيار القالب الصحيح يعتمد على نوع المنتجات واحتياج العميل. القوالب بالنظام باللغة الإنجليزية، لكن ممكن نرسل للعميل نسخة مترجمة بالعربي لتسهيل التعامل. <b>أي ملف يُستلَم من العميل لازم يكون Excel فقط — لا يُقبل صور أو ملفات PDF.</b></p>
+
+    <div class="tpl-card">
+      <div class="tpl-head"><span class="tpl-icon">📦</span><span class="tpl-title">قالب بسيط / بحزمة</span></div>
+      <div class="tpl-desc">لمنتجات أساسية، أو منتجات تُباع بحزم (مثل: قطعة / كرتون).</div>
+      <div class="mini-sheet"><table class="sheet-table wide">
+        <thead><tr><th>اسم المنتج</th><th>الرمز التعريفي</th><th>الباركود</th><th>الفئة</th><th>سعر التجزئة</th><th>سعر الجملة</th><th>التكلفة</th><th>رمز الضريبة</th></tr></thead>
+        <tbody class="example"><tr><td>قهوة عربية 250غم</td><td>COF-001</td><td>6281001122334</td><td>مشروبات</td><td>35</td><td>28</td><td>20</td><td>ضريبة مضافة</td></tr></tbody>
+      </table></div>
+      <p class="sheet-note">مثال عملي: كوفي شوب يبيع علب قهوة مفردة وبالكرتون — نفس القالب يغطي الحالتين.</p>
+    </div>
+
+    <div class="tpl-card">
+      <div class="tpl-head"><span class="tpl-icon">👕</span><span class="tpl-title">قالب متعدد (Variants)</span></div>
+      <div class="tpl-desc">مناسب لمنتج واحد له أكثر من خيار (مقاسات وألوان).</div>
+      <div class="mini-sheet"><table class="sheet-table wide">
+        <thead><tr><th>اسم المنتج</th><th>الخيار 1</th><th>قيمة الخيار 1</th><th>الخيار 2</th><th>قيمة الخيار 2</th><th>اسم المتغير</th><th>الرمز التعريفي</th></tr></thead>
+        <tbody class="example"><tr><td>تيشيرت قطن</td><td>المقاس</td><td>L</td><td>اللون</td><td>أزرق</td><td>تيشيرت قطن - L - أزرق</td><td>TSH-L-BLU</td></tr></tbody>
+      </table></div>
+      <p class="sheet-note">مثال عملي: محل ملابس — كل مزيج مقاس/لون يصير متغيّر (Variant) مستقل برمزه الخاص تحت نفس المنتج الأساسي.</p>
+    </div>
+
+    <div class="tpl-card">
+      <div class="tpl-head"><span class="tpl-icon">🎁</span><span class="tpl-title">قالب مجمّع (Bundle)</span></div>
+      <div class="tpl-desc">للمنتجات المركبة أو العروض الجاهزة (مثل: سلة رمضانية).</div>
+      <div class="mini-sheet"><table class="sheet-table wide">
+        <thead><tr><th>اسم المنتج</th><th>سعر التجزئة</th><th>الرمز التعريفي — المادة الخام 1</th><th>نسبة المادة الخام 1</th><th>الرمز التعريفي — المادة الخام 2</th><th>نسبة المادة الخام 2</th></tr></thead>
+        <tbody class="example"><tr><td>سلة رمضان</td><td>120</td><td>TMR-001 (تمر)</td><td>1</td><td>DAT-002 (قهوة)</td><td>1</td></tr></tbody>
+      </table></div>
+      <p class="sheet-note">مثال عملي: سلة هدايا تجمع منتجين (أو أكثر) موجودين مسبقًا بالنظام بالرمز التعريفي الخاص بكل منهما.</p>
+    </div>
+
+    <div class="tpl-card">
+      <div class="tpl-head"><span class="tpl-icon">🔖</span><span class="tpl-title">قالب متتبّع (دفعة / رقم تسلسلي)</span></div>
+      <div class="tpl-desc">للمنتجات اللي تحتاج تتبّع برقم تسلسلي أو رقم دفعة (مثل: أدوية، أجهزة إلكترونية).</div>
+      <div class="mini-sheet"><table class="sheet-table wide">
+        <thead><tr><th>الرمز التعريفي</th><th>رمز المورد</th><th>رمز الموقع</th><th>تاريخ الإنشاء</th><th>كمية الدفعة</th><th>رمز الدفعة</th><th>تاريخ الانتهاء</th></tr></thead>
+        <tbody class="example"><tr><td>PARA-500</td><td>SUP-01</td><td>MAIN-WH</td><td>2026-01-10</td><td>500</td><td>BATCH-2601</td><td>2027-06-30</td></tr></tbody>
+      </table></div>
+      <p class="sheet-note">مثال عملي: صيدلية تدخل دفعة دواء باراسيتامول بتاريخ انتهاء محدد — يتم اختيار "Tracked by batch" أو "Tracked by serial" حسب طبيعة المنتج.</p>
+    </div>
+
+    <p class="sec-note" style="margin-top:4px">قوالب أخرى حسب النشاط التجاري:</p>
+    <div class="chip-grid" style="margin-bottom:14px">
+      <div class="chip-card">🍽️ المطاعم والكافيهات — منيو</div>
+      <div class="chip-card">💼 الخدمات</div>
+      <div class="chip-card">🛒 السوبرماركت</div>
+      <div class="chip-card">🔗 ملف سلة / زد (المتاجر الإلكترونية)</div>
+    </div>
+  </section>
+
+  <section id="quick">
+    <p class="sec-title">⚡ الاستيراد السريع للمنتجات</p>
+    <p class="sec-note">النسخة المختصرة من استيراد المنتجات، تضمن استيراد سريع وسهل للمنتجات البسيطة.</p>
+    <div class="info-grid" style="margin-bottom:14px">
+      <div class="info-card"><div class="info-label">يدعم مين؟</div><div class="info-value">~70% من العملاء</div><div class="info-sub">عملاء عندهم منتجات بسيطة وفرع واحد فقط. تعدد الفروع وأنواع منتجات أخرى بيتم دعمها بمراحل جاية (الربع الرابع لتعدد الفروع).</div></div>
+      <div class="info-card"><div class="info-label">البيانات المطلوبة</div><div class="info-value">اسم المنتج، الرمز التعريفي</div><div class="info-sub">فقط — وهذا ما يجعله سريعًا.</div></div>
+      <div class="info-card"><div class="info-label">البيانات الاختيارية</div><div class="info-value">باركود، فئة، نوع ضريبة...</div><div class="info-sub">رقم الباركود، فئة المنتج، تعطيل متابعة المخزون، نوع الضريبة، سعر البيع بالتجزئة، الكمية، التكلفة.</div></div>
+    </div>
+    <ul class="steps">
+      <li><span class="num">1</span><div class="step-body"><b>المنتجات والمخزون</b></div></li>
+      <li><span class="num">2</span><div class="step-body"><b>المنتجات</b></div></li>
+      <li><span class="num">3</span><div class="step-body"><b>استيراد ← الاستيراد السريع</b></div></li>
+      <li><span class="num">4</span><div class="step-body"><b>تحميل القالب وتعبئته</b></div></li>
+      <li><span class="num">5</span><div class="step-body"><b>رفع القالب على المنصة</b></div></li>
+    </ul>
+    <div class="ok-box">🎯 <b>سجلات الاستيراد:</b> تعرض حالة كل عملية (قيد الإجراء / مكتمل / اكتمل مع وجود أخطاء)، اسم المستخدم ووقت العملية، عدد المنتجات الكلي، المنتجات اللي استوردت بنجاح ✅ والفاشلة ❌، وإمكانية تحميل تقرير التعديلات لمراجعة الأخطاء — تقدر تكمل شغلك عادي حتى لو تستورد آلاف المنتجات (مثال: 10,000) وتعرف فورًا متى انتهت العملية.</div>
+  </section>
+
+  <section id="update">
+    <p class="sec-title">🔁 تحديث المنتجات — ما الذي يمكن وما الذي لا يمكن؟</p>
+    <p class="sec-note">التحديث متاح فقط للمنتجات البسيطة، عن طريق قالب مخصص لتعديل بعض البيانات الأساسية.</p>
+    <div class="two-col">
+      <div class="col-box good">
+        <div class="col-head good">✓ يمكن تحديثه</div>
+        <ul>
+          <li>الاسم</li>
+          <li>الرمز التعريفي (يُفضَّل عدم تغييره إن كان مربوطًا بقنوات خارجية — تغييره يُلغي ربط المنتج)</li>
+          <li>الفئة</li>
+          <li>السعر</li>
+          <li>الوصف</li>
+        </ul>
+      </div>
+      <div class="col-box bad">
+        <div class="col-head bad">✕ لا يمكن تحديثه</div>
+        <ul>
+          <li>الكميات — إذا كانت المحاسبة مثبّتة، أو إذا كان إعداد "إغلاق التعديل اليدوي" مفعّلًا</li>
+          <li>التكلفة — لا تُعدَّل نهائيًا من خلال القالب</li>
+          <li>نوع المنتج — لا يُعدَّل نهائيًا من خلال القالب</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tip-box">⚠️ تأكد من حالة المحاسبة وإعدادات التعديل اليدوي قبل أن تستلم ملف تحديث الكميات من العميل.</div>
+    <div class="danger-box">
+      🔑 <b>ProductSystemId</b> — هذا العمود هو المفتاح اللي يتعرّف النظام من خلاله على كل منتج (رقم تعريفي خاص بكل منتج داخل النظام).
+      <ul class="excel-list" style="margin-top:8px">
+        <li>العميل لازم يعمل التحديث على <b>نفس القالب</b> اللي حمّله من حسابه على المنصة — لا يستخدم قالب مختلف.</li>
+        <li>لا يجوز حذف هذا العمود، أو تغيير مكانه، أو تعديل قيمه.</li>
+        <li>إذا تغيّر الرقم، النظام ما راح يتعرّف على المنتج، وسيعتبره بيانات جديدة.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="delete">
+    <p class="sec-title">🗑️ حذف المنتجات</p>
+    <p class="sec-note">قبل تنفيذ أي عملية حذف من حساب العميل: اسأل العميل عن سبب الحذف، حاول مساعدته بإيجاد حل بديل إذا أمكن، ونبّهه على المخاطر التالية:</p>
+    <div class="alert-grid">
+      <div class="alert-card"><b>حذف منتج متعدد الأنواع (Variants)</b><span>يؤدي لحذف جميع الأنواع المرتبطة به، إضافة لحذف كمياته من المخزون.</span></div>
+      <div class="alert-card"><b>حذف منتج يباع في حزمة</b><span>يُحذف المنتج بكامل كمياته من المخزون، وقد يؤثر على منتجات أخرى مرتبطة بالحزمة.</span></div>
+      <div class="alert-card"><b>التأثير على فواتير الشراء</b><span>عند حذف منتج سبق إدخاله عبر فاتورة شراء، تُفقد العلاقة بين المنتج والفاتورة — حتى لو أُعيد إدخاله بنفس SKU، لن تُحدَّث الكمية تلقائيًا، ويجب إضافتها يدويًا.</span></div>
+      <div class="alert-card"><b>عدم إمكانية الإرجاع للمورد</b><span>إذا حُذف المنتج من المخزون، لن تتمكن من إصدار مردود مشتريات له. يجب: إعادة إضافته بنفس SKU، إضافة الكمية يدويًا، ثم تنفيذ عملية الإرجاع.</span></div>
+    </div>
+    <div class="danger-box">🛡️ <b>أهم نقطة:</b> دائمًا احرص على تحميل نسخة من منتجات العميل قبل تنفيذ أي تعديل أو حذف، وحفظها في النوت — خطوة بسيطة لكنها مهمة جدًا لضمان وجود نسخة احتياطية في حال صار أي خطأ أو لبس لاحقًا.</div>
+  </section>
+
+  <section id="alerts">
+    <p class="sec-title">🚨 تنبيهات ضرورية شائعة</p>
+    <p class="sec-note">أهم المشاكل اللي ممكن نواجهها أثناء التعامل مع ملفات رفع أو تحديث المنتجات:</p>
+    <div class="alert-grid">
+      <div class="alert-card"><b>استخدام قالب غير مناسب</b><span>لازم تحميل القالب المناسب لنوع المنتجات، لتفادي اختلاف الصيغ أو الأعمدة.</span></div>
+      <div class="alert-card"><b>رموز تعريفية مكررة</b><span>النظام لا يقبل رفع منتجات بباركودات مستخدمة مسبقًا — تحقق من الملف أو اسأل العميل إن كان قد أدخل منتجات سابقًا.</span></div>
+      <div class="alert-card"><b>نقص في الحقول المطلوبة</b><span>إذا كانت للعميل حقول إضافية مخصصة مفعّلة كـ"مطلوبة" ضمن إعدادات المخزون، والملف لا يحتوي عليها، يرفض النظام رفع الملف.</span></div>
+    </div>
+    <p class="sec-note" style="margin-top:14px">تجاوز عدد المنتجات المسموح به حسب الباقة — النظام يرفض الملف كاملًا إذا تجاوزه:</p>
+    <table class="limit-table">
+      <thead><tr><th>الباقة</th><th>الحد الأقصى للمنتجات</th></tr></thead>
+      <tbody>
+        <tr><td>الباقة الأساسية</td><td>حتى 1,000 منتج</td></tr>
+        <tr><td>الباقة المتقدمة</td><td>حتى 3,000 منتج</td></tr>
+        <tr><td>باقة الشركات</td><td>عدد غير محدود</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="excel">
+    <p class="sec-title">💡 خفايا إكسل اللي تسهّل علينا المهام</p>
+
+    <div class="excel-card">
+      <div class="excel-title">🔗 دمج النصوص من أكثر من عمود</div>
+      <div class="excel-desc">مثال: العمود A فيه اسم المنتج (T-Shirt)، العمود B فيه المقاس (XL)، نريد العمود C يظهر فيه "T-Shirt XL". استخدم المعادلة التالية في الخلية C2:</div>
+      <div class="formula-box">= A2 & " " & B2</div>
+      <div class="formula-result">✨ النتيجة: T-Shirt XL</div>
+    </div>
+
+    <div class="excel-card">
+      <div class="excel-title">🎯 تمييز الخلايا المتكررة في عمود</div>
+      <div class="excel-desc">لو عندك عمود فيه رموز تعريفية أو أسماء منتجات، وتبغى تعرف إذا في قيم مكررة، استخدم التنسيق الشرطي:</div>
+      <ul class="excel-list">
+        <li>ظلّل العمود اللي فيه البيانات (مثلًا العمود A)</li>
+        <li>من الشريط العلوي: تنسيق شرطي (Conditional Formatting)</li>
+        <li>اختر: Highlight Cells Rules ← Duplicate Values</li>
+        <li>اختر لون التمييز واضغط OK</li>
+      </ul>
+      <div class="formula-result" style="margin-top:8px">إكسل راح يحدد لك كل الخلايا المتكررة بلون واضح — مفيدة جدًا للتأكد من عدم تكرار الباركود أو SKU قبل رفع الملف.</div>
+    </div>
+
+    <div class="excel-card">
+      <div class="excel-title">🔍 استخدام VLOOKUP ببساطة</div>
+      <div class="excel-desc">لو عندك جدولين وتبغى تجيب معلومة من جدول لآخر بناءً على تطابق قيمة (زي الباركود): الباركود بالعمود A، وبجدول ثاني الباركود بالعمود D واسم المنتج بالعمود E. المعادلة بالعمود B لجلب الاسم:</div>
+      <div class="formula-box">=VLOOKUP(A2, D:E, 2, FALSE)</div>
+      <div class="excel-list" style="margin-top:8px">
+        <li>A2 = القيمة اللي تبحث عنها (الباركود)</li>
+        <li>D:E = نطاق الجدول اللي فيه البيانات</li>
+        <li>2 = رقم العمود اللي تسحب منه القيمة</li>
+        <li>FALSE = للبحث عن تطابق تام فقط</li>
+      </div>
+    </div>
+
+    <div class="excel-card">
+      <div class="excel-title">0️⃣ فقدان الأصفار من الباركود بعد رفع الملف</div>
+      <div class="excel-desc">بعض الباركودات تبدأ بأصفار (مثل 000546987)، لكن عند فتح ملف الإكسل يحذفها تلقائيًا لأنه يتعامل مع الخلية كرقم (Number) لا كنص (Text)، فتظهر القيمة: 546987. قبل رفع الملف تأكد أن خلية الباركود محفوظة كنص. للتحقق من ظهور الأصفار:</div>
+      <div class="formula-box">="0000"&546987</div>
+      <div class="formula-result">النتيجة: 0000546987</div>
+      <div class="tip-box" style="margin-top:10px">💭 لماذا لا نجعل الخلية "نص" من البداية ونرتاح؟ لأن إكسل لا يتعرّف تلقائيًا على نوع الخلية من القيم المُدخَلة — وتغيير نوعها لـ"نص" بعد إدخال البيانات لن يؤثر إلا لو أُعيد إدخال القيم خلية خلية، وهذا متعب جدًا مع مئات المنتجات.</div>
+    </div>
+  </section>
+
+  <div class="ok-box" style="margin-bottom:10px">🗂️ <b>كل شي عن المنتجات بمكان واحد:</b> في القاعدة المعرفية دليل المنتجات — يتحدّث أول بأول، وفيه كل الخطوات والتوضيحات اللي تحتاجها لرفع المنتجات ومتابعتها. مرجع أساسي ترجع له بأي وقت.</div>
+
+</div>
+
+<div class="footer">
+  إعداد: <strong>قسم الجودة</strong> — فريق نجاح العملاء &nbsp;|&nbsp; رِواء &nbsp;|&nbsp; ديسمبر 2026
+</div>
